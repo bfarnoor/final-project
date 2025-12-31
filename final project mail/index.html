@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mail</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="style\style.css">
+    <link rel="stylesheet" href="script.js">
+</head>
+
+<body>
+    <div class="mobile-topbar">
+        <button class="btn btn-outline-secondary" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+            <i class="fa fa-bars"></i>
+        </button>
+
+        <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#composeModal">
+            <i class="fa fa-pencil"></i>
+        </button>
+    </div>
+
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Menu</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <button type="button" class="btn btn-danger w-100 mb-2" data-bs-toggle="modal"
+                data-bs-target="#composeModal">
+                send message <i class="fa fa-pencil"></i>
+            </button>
+
+            <div class="accordion" id="accordionExampleMobile">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseOneMobile">
+                            <i class="fa fa-inbox me-2"></i> Inbox (3)
+                        </button>
+                    </h2>
+                    <div id="collapseOneMobile" class="accordion-collapse collapse show">
+                        <div class="accordion-body p-0">
+                            <div class="inbox" onclick="getMail(0)">
+                                <img src="images/avatar3.png" />
+                                <div class="inbox-content">
+                                    <div class="inbox-header">
+                                        <strong id="person1Mobile"></strong>
+                                        <small>Sep 27</small>
+                                    </div>
+                                    <div class="inbox-subject">Remember Me</div>
+                                    <div class="inbox-preview">Hello, i just wanted to let you know...</div>
+                                </div>
+                            </div>
+                            <div class="inbox" onclick="getMail(1)">
+                                <img src="images/avatar5.png" />
+                                <div class="inbox-content">
+                                    <div class="inbox-header">
+                                        <strong id="person2Mobile"></strong>
+                                        <small>Sep 25</small>
+                                    </div>
+                                    <div class="inbox-subject">None</div>
+                                    <div class="inbox-preview">Lorem ipsum dolor sit amet...</div>
+                                </div>
+                            </div>
+                            <div class="inbox" onclick="getMail(2)">
+                                <img src="images/avatar2.png" />
+                                <div class="inbox-content">
+                                    <div class="inbox-header">
+                                        <strong id="person3Mobile"></strong>
+                                        <small>Sep 23</small>
+                                    </div>
+                                    <div class="inbox-subject">None</div>
+                                    <div class="inbox-preview">Welcome!</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-3">
+                <div class="sidebar-item"><i class="fa fa-paper-plane me-1"></i> Sent</div>
+                <div class="sidebar-item"><i class="fa fa-hourglass-end me-1"></i> Drafts</div>
+                <div class="sidebar-item"><i class="fa fa-trash me-1"></i> Trash</div>
+            </div>
+        </div>
+    </div>
+
+    <main class="container-fluid">
+        <section class="row">
+            <aside class="col-md-2 sidebar-desktop">
+                <section class="mb-2">
+                    <button type="button" class="btn btn-danger w-100" data-bs-toggle="modal"
+                        data-bs-target="#composeModal">
+                        send message <i class="fa fa-pencil"></i>
+                    </button>
+                </section>
+
+                <section>
+                    <div class="accordion" id="accordionExampleDesktop">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseOneDesktop">
+                                    <i class="fa fa-inbox me-2"></i> Inbox (3)
+                                </button>
+                            </h2>
+                            <div id="collapseOneDesktop" class="accordion-collapse collapse show">
+                                <div class="accordion-body p-0">
+                                    <div class="inbox active" onclick="getMail(0)">
+                                        <img src="images/avatar3.png" />
+                                        <div class="inbox-content">
+                                            <div class="inbox-header">
+                                                <strong id="person1"></strong>
+                                                <small>Sep 27</small>
+                                            </div>
+                                            <div class="inbox-subject">Remember Me</div>
+                                            <div class="inbox-preview">
+                                                Hello, i just wanted to let you know that i'll be home at...
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="inbox" onclick="getMail(1)">
+                                        <img src="images/avatar5.png" />
+                                        <div class="inbox-content">
+                                            <div class="inbox-header">
+                                                <strong id="person2"></strong>
+                                                <small>Sep 25</small>
+                                            </div>
+                                            <div class="inbox-subject">None</div>
+                                            <div class="inbox-preview">
+                                                Lorem ipsum dolor sit amet, consectetur adipiscing elit...
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="inbox" onclick="getMail(2)">
+                                        <img src="images/avatar2.png" />
+                                        <div class="inbox-content">
+                                            <div class="inbox-header">
+                                                <strong id="person3"></strong>
+                                                <small>Sep 23</small>
+                                            </div>
+                                            <div class="inbox-subject">None</div>
+                                            <div class="inbox-preview">
+                                                Welcome!
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="mt-3">
+                    <div class="sidebar-item"><i class="fa fa-paper-plane me-1"></i> Sent</div>
+                    <div class="sidebar-item"><i class="fa fa-hourglass-end me-1"></i> Drafts</div>
+                    <div class="sidebar-item"><i class="fa fa-trash me-1"></i> Trash</div>
+                </div>
+            </aside>
+
+            <article class="col-md-10 p-4">
+                <img id="pic" width="20%" />
+                <p><strong>Subject:</strong> <span id="subject"></span></p>
+                <p>
+                    <i class="fa fa-clock-o me-2"></i>
+                    <strong>From</strong> <span id="from"></span>, <span id="date"></span>.
+                </p>
+                <div id="btns">
+                    <button type="button">
+                        <i class="fa fa-mail-reply"></i> Reply
+                    </button>
+                    <button type="button">
+                        Forward <i class="fa fa-arrow-right"></i>
+                    </button>
+                </div>
+                <p id="mailbody"></p>
+            </article>
+        </section>
+    </main>
+
+    <div class="modal fade" id="composeModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">Send Mail</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input class="form-control mb-2" placeholder="To">
+                    <input class="form-control mb-2" placeholder="From">
+                    <input class="form-control mb-2" placeholder="Subject">
+                    <textarea class="form-control" placeholder="What's on your mind?"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button class="btn btn-danger">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
